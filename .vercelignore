@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+.git/
+*.joblib
+data/
+models/
+reports/
+tests/
+*.zip
+*.exe

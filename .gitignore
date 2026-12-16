@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Generated model/data/report files (never commit user data or model artifacts by default)
+data/*
+models/*
+reports/*
+*.joblib
+*.tmp
+
+# Deployment/tooling
+.vercel/
+.netlify/
+.DS_Store
+Thumbs.db
+*.log
