@@ -5,6 +5,12 @@ Final Project — Algoritma dan Pemrograman
 
 Aplikasi riset sederhana untuk menganalisis kandidat eksoplanet berbasis data NASA TESS Objects of Interest (TOI), pemeriksaan fisika transit, dan klasifikasi Random Forest.
 
+## Demo terbaru
+
+[Buka Exoplanet Classifier v2](https://exoplanet-classifier-rajwa-tess.rajwa-friend-9904.chatgpt.site/) untuk mencoba pencarian nama bintang/TIC, simulasi transit, dan penjelasan keputusan Random Forest. Coba **TOI-700.02 → Run classification → Trace a tree**. Hasilnya adalah penyaringan awal, bukan konfirmasi resmi planet.
+
+**Kode di repo ini** adalah rilis web Flask sebelumnya. Petunjuk menjalankan dan tes di bawah berlaku untuk kode di repo ini, bukan untuk demo v2.
+
 ## Isi repositori
 
 ```text
@@ -65,24 +71,6 @@ python app.py
 
 Aplikasi lokal biasanya tersedia di `http://127.0.0.1:5000`.
 
-## Deploy ke GitHub
-
-1. Buat repository baru di GitHub.
-2. Extract ZIP project ini.
-3. Upload seluruh isi folder ke root repository (pastikan `app.py`, `vercel.json`, `templates/`, dan `static/` berada di root).
-4. Commit dan push.
-
-Contoh lewat Git:
-
-```bash
-git init
-git add .
-git commit -m "Prepare Exoplanet Classifier web release"
-git branch -M main
-git remote add origin https://github.com/USERNAME/REPOSITORY.git
-git push -u origin main
-```
-
 ## Deploy ke Vercel
 
 Repositori ini memakai Flask WSGI dan dikenali oleh Vercel melalui instance `app` pada root `app.py`. `vercel.json` mengatur Python Function, memasukkan folder template/static ke dalam bundle, serta menetapkan durasi maksimum function hingga 300 detik.
@@ -103,10 +91,10 @@ Vercel akan memasang paket dari `requirements.txt` dan menjalankan Flask `app.py
 Aplikasi ini awalnya dirancang sebagai aplikasi riset lokal/satu pengguna dengan penyimpanan file. Vercel Functions berjalan sebagai serverless function:
 
 - Filesystem deployment bersifat read-only; aplikasi diarahkan menyimpan snapshot/model/history/report ke `/tmp/exoplanet-classifier` ketika mendeteksi Vercel.
-- `/tmp` hanya writable scratch space per instance (hingga 500 MB), bukan penyimpanan permanen. File dapat hilang saat instance berhenti dan tidak dibagikan ke instance lain.
+- `/tmp` hanya writable scratch space per instance, bukan penyimpanan permanen. File dapat hilang saat instance berhenti dan tidak dibagikan ke instance lain.
 - Status proses, objek DataFrame, model terlatih, dan progress tracker berada di memori proses. Pada serverless scaling/cold start, state tersebut tidak dijamin tetap tersedia.
 - Karena itu deployment Vercel ini cocok untuk build, preview, dan demo dengan penggunaan terbatas; history, model, share data, dan snapshot tidak boleh dianggap durable.
-- Refresh NASA + training merupakan operasi berat dan dibatasi durasi function. Pada Vercel Hobby, batas maksimum Fluid Compute adalah 300 detik. Jika refresh melampaui batas, request akan berakhir timeout.
+- Refresh NASA + training merupakan operasi berat dan dibatasi durasi function. Periksa batas durasi untuk konfigurasi dan paket yang digunakan. Jika refresh melampaui batas, request akan berakhir timeout.
 - Batas body request Vercel lebih kecil daripada batas lokal; mode Vercel membatasi upload Flask menjadi 4 MiB.
 
 **Untuk pemakaian publik/produksi yang harus menyimpan model, riwayat, progress, dan hasil secara andal**, gunakan backend Flask pada layanan persistent (mis. VM/container dengan disk atau database/object storage permanen) dan Vercel untuk frontend. Aplikasi ini belum menggunakan database eksternal atau Vercel Blob secara otomatis.
